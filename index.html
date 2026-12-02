@@ -747,6 +747,50 @@
       mix-blend-mode: screen;
       filter: grayscale(.15);
     }
+    /* Reference details: copper utility controls on a deep teal matte shell. */
+    [data-theme="dark"] {
+      --bg: #091a24;
+      --surface: #0d2b3b;
+      --surface-2: #12384a;
+      --border: rgba(76, 166, 216, .38);
+      --muted: #b5c8ce;
+    }
+    [data-theme="dark"] body { background: #091a24 !important; }
+    [data-theme="dark"] .intro,
+    [data-theme="dark"] .panel {
+      background: #0d2b3b !important;
+      border-color: rgba(76, 166, 216, .4);
+    }
+    [data-theme="dark"] .molecule-watermark {
+      opacity: .15;
+      filter: grayscale(.05) drop-shadow(0 0 14px rgba(76, 166, 216, .12));
+    }
+    [data-theme="dark"] .molecule-search,
+    [data-theme="dark"] textarea {
+      background: #12384a !important;
+      border-color: rgba(76, 166, 216, .42);
+    }
+    [data-theme="dark"] .chip {
+      background: #d98b54 !important;
+      border-color: #d98b54 !important;
+      color: #101c29 !important;
+    }
+    [data-theme="dark"] .chip-alt {
+      background: #12384a !important;
+      border-color: rgba(76, 166, 216, .42) !important;
+      color: #eff7fa !important;
+    }
+    [data-theme="dark"] #clear-btn,
+    [data-theme="dark"] #csv-btn {
+      background: #d98b54 !important;
+      border-color: #d98b54 !important;
+      color: #101c29 !important;
+    }
+    [data-theme="dark"] #analyze-btn {
+      background: #4ca6d8 !important;
+      border-color: #4ca6d8 !important;
+      color: #101c29 !important;
+    }
   </style>
 </head>
 <body>
