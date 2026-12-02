@@ -670,6 +670,78 @@
       border-color: rgba(183, 243, 107, .32);
       color: #b7f36b;
     }
+    /* Copper & Cobalt — exact palette with a low-gloss matte finish. */
+    [data-theme="dark"] {
+      --bg: #101c29;
+      --surface: #1b3042;
+      --surface-2: #1b3042;
+      --text: #eff7fa;
+      --muted: #b0c1cc;
+      --border: rgba(76, 166, 216, .42);
+      --accent: #4ca6d8;
+      --accent-text: #101c29;
+      --accent-soft: rgba(76, 166, 216, .16);
+      --focus: #d98b54;
+      --stripe: #20384b;
+      --viewer-bg: #101c29;
+    }
+    [data-theme="dark"] body {
+      background: #101c29 !important;
+    }
+    [data-theme="dark"] body::before,
+    [data-theme="dark"] body::after {
+      opacity: 0 !important;
+    }
+    [data-theme="dark"] .site-header,
+    [data-theme="dark"] .site-footer {
+      background: #101c29 !important;
+      border-color: rgba(76, 166, 216, .28);
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    [data-theme="dark"] .intro,
+    [data-theme="dark"] .panel,
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .property-definition,
+    [data-theme="dark"] .search-results {
+      background: #1b3042 !important;
+      border-color: rgba(76, 166, 216, .42);
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    [data-theme="dark"] .intro { border-left-color: #d98b54; }
+    [data-theme="dark"] h1,
+    [data-theme="dark"] .brand em { color: #eff7fa; text-shadow: none; }
+    [data-theme="dark"] .intro::before,
+    [data-theme="dark"] .property-definition dt { color: #d98b54; }
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] .molecule-search,
+    [data-theme="dark"] select,
+    [data-theme="dark"] .icon-btn,
+    [data-theme="dark"] .chip,
+    [data-theme="dark"] .btn-ghost {
+      background: #101c29 !important;
+      border-color: rgba(76, 166, 216, .42);
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    [data-theme="dark"] .btn-primary {
+      background: #4ca6d8;
+      color: #101c29;
+      box-shadow: none;
+    }
+    [data-theme="dark"] .chip-alt,
+    [data-theme="dark"] .card-index {
+      background: #d98b54;
+      border-color: #d98b54;
+      color: #101c29;
+    }
+    [data-theme="dark"] .molecule-watermark {
+      opacity: .08;
+      mix-blend-mode: screen;
+      filter: grayscale(.15);
+    }
   </style>
 </head>
 <body>
