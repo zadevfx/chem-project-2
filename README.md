@@ -54,6 +54,17 @@ folder.
 Wait for the Pages deployment to finish, then open the published site and test
 with one of the example molecules.
 
+## 4. Deploy the full app to Vercel
+
+Vercel detects the root-level `app.py` Flask application automatically. Import
+the GitHub repository into Vercel and deploy it with the default settings. The
+frontend automatically uses same-origin `/api` requests on a `vercel.app`
+domain.
+
+The `rdkit` dependency is installed from `requirements.txt` during the Vercel
+build. After deployment, check:
+`https://YOUR-VERCEL-DOMAIN.vercel.app/api/health`
+
 ## Local development
 
 Install dependencies with `pip install -r requirements.txt`, then run

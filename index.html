@@ -628,7 +628,8 @@
       const rotationToggle = document.querySelector("#rotation-toggle");
       const themeButton = document.querySelector("#theme-toggle");
       const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
-      const apiBase = isLocal ? "" : "https://chem-project-2.onrender.com";
+      const isVercel = window.location.hostname.endsWith(".vercel.app");
+      const apiBase = isLocal || isVercel ? "" : "https://chem-project-2.onrender.com";
       const columns = ["name", "smiles", "canonical", "MW", "logP", "HBD", "HBA", "TPSA"];
       let results = [];
       let sortState = { key: null, dir: 1 };
