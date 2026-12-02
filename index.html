@@ -550,6 +550,16 @@
     }
     [data-theme="dark"] textarea,
     [data-theme="dark"] .molecule-search { background: #19334e; }
+    /* Let the molecule watermark carry the larger layout; keep the named content blocks readable. */
+    .site-header,
+    .site-footer,
+    .intro,
+    .panel {
+      background: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
   </style>
 </head>
 <body>
