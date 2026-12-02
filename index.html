@@ -550,62 +550,6 @@
     }
     [data-theme="dark"] textarea,
     [data-theme="dark"] .molecule-search { background: #19334e; }
-    /* Molecular Night: midnight blue, cyan bonds, and lime reaction highlights. */
-    [data-theme="dark"] {
-      --bg: #111827;
-      --surface: rgba(30, 41, 59, .92);
-      --surface-2: #1e293b;
-      --text: #f1f5f9;
-      --muted: #a8b5c7;
-      --border: rgba(103, 212, 232, .26);
-      --accent: #67d4e8;
-      --accent-text: #0b1724;
-      --accent-soft: rgba(103, 212, 232, .16);
-      --focus: #b7e36c;
-      --viewer-bg: #0d1522;
-    }
-    [data-theme="dark"] body {
-      background:
-        radial-gradient(circle at 16% 8%, rgba(103, 212, 232, .16), transparent 31%),
-        radial-gradient(circle at 84% 78%, rgba(183, 227, 108, .09), transparent 27%),
-        linear-gradient(135deg, #111827 0%, #172236 54%, #101827 100%) !important;
-    }
-    [data-theme="dark"] .site-header {
-      background: rgba(17, 24, 39, .9);
-      border-bottom-color: rgba(103, 212, 232, .22);
-    }
-    [data-theme="dark"] .brand-mark { color: #67d4e8; }
-    [data-theme="dark"] .brand em { color: #b7e36c; }
-    [data-theme="dark"] .intro::before,
-    [data-theme="dark"] .property-definition dt { color: #b7e36c; }
-    [data-theme="dark"] .intro,
-    [data-theme="dark"] .panel {
-      border-color: rgba(103, 212, 232, .25);
-    }
-    [data-theme="dark"] textarea,
-    [data-theme="dark"] .molecule-search,
-    [data-theme="dark"] .search-results,
-    [data-theme="dark"] select,
-    [data-theme="dark"] .icon-btn,
-    [data-theme="dark"] .chip,
-    [data-theme="dark"] .btn-ghost {
-      background: #1e293b !important;
-      border-color: rgba(103, 212, 232, .28);
-    }
-    [data-theme="dark"] .btn-primary {
-      background: #67d4e8;
-      color: #0b1724;
-      box-shadow: 0 5px 16px rgba(103, 212, 232, .18);
-    }
-    [data-theme="dark"] .chip-alt {
-      background: rgba(183, 227, 108, .14);
-      border-color: rgba(183, 227, 108, .26);
-      color: #d2f29a;
-    }
-    [data-theme="dark"] .card-index {
-      background: rgba(183, 227, 108, .16);
-      color: #d2f29a;
-    }
     /* Let the molecule watermark carry the larger layout; keep the named content blocks readable. */
     .site-header,
     .site-footer,
@@ -623,6 +567,48 @@
     }
     [data-theme="dark"] .search-results {
       background: #19334e !important;
+    }
+    /* Molecular Night: midnight blue, cyan bonds, and lime reaction highlights. */
+    [data-theme="dark"] {
+      --bg: #111827;
+      --surface: #1e293b;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --muted: #b7c6d8;
+      --border: rgba(148, 163, 184, .3);
+      --accent: #67d4e8;
+      --accent-text: #07131c;
+      --accent-soft: rgba(103, 212, 232, .16);
+      --stripe: rgba(30, 41, 59, .82);
+      --viewer-bg: #111827;
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 16% 8%, rgba(103, 212, 232, .14), transparent 30%),
+        radial-gradient(circle at 86% 18%, rgba(183, 227, 108, .08), transparent 24%),
+        linear-gradient(145deg, #111827 0%, #17243a 55%, #111827 100%) !important;
+    }
+    [data-theme="dark"] .intro,
+    [data-theme="dark"] .panel {
+      border-color: rgba(103, 212, 232, .26);
+    }
+    [data-theme="dark"] .intro::before,
+    [data-theme="dark"] .property-definition dt,
+    [data-theme="dark"] .card-index {
+      color: #b7e36c;
+    }
+    [data-theme="dark"] .btn-primary {
+      background: #67d4e8;
+      color: #07131c;
+    }
+    [data-theme="dark"] .chip-alt {
+      background: rgba(183, 227, 108, .16);
+      border-color: rgba(183, 227, 108, .32);
+      color: #b7e36c;
+    }
+    [data-theme="dark"] .search-results {
+      background: #1e293b !important;
+      border-color: rgba(103, 212, 232, .28);
     }
   </style>
 </head>
