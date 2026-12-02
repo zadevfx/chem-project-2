@@ -736,6 +736,11 @@
         moleculeSearchResults.hidden = false;
       }
 
+      function suggestedMatches(query) {
+        const lowered = query.toLowerCase();
+        return suggestedMolecules.filter((molecule) => molecule.name.toLowerCase().includes(lowered));
+      }
+
       async function showSearchMenu() {
         if (moleculeSearch.value.trim()) return;
         try {
@@ -757,9 +762,9 @@
         const query = moleculeSearch.value.trim();
         clearTimeout(searchTimer);
         if (searchController) searchController.abort();
+        const localMatches = query ? suggestedMatches(query) : suggestedMolecules;
         if (query.length < 2) {
-          moleculeSearchResults.hidden = true;
-          searchMatches = [];
+          renderSearchResults(localMatches, "Suggestions");
           return;
         }
         searchTimer = setTimeout(async () => {
@@ -770,9 +775,15 @@
             });
             if (!response.ok) throw new Error("Search failed");
             const data = await response.json();
-            renderSearchResults(data.results || []);
+            const apiMatches = (data.results || []).filter((match) =>
+              String(match.name || "").toLowerCase().includes(query.toLowerCase())
+            );
+            const merged = [...localMatches, ...apiMatches].filter((match, index, matches) =>
+              matches.findIndex((candidate) => candidate.smiles === match.smiles) === index
+            ).slice(0, 8);
+            renderSearchResults(merged, "Suggestions");
           } catch (error) {
-            if (error.name !== "AbortError") renderSearchResults([]);
+            if (error.name !== "AbortError") renderSearchResults(localMatches, "Suggestions");
           }
         }, 300);
       });
