@@ -108,6 +108,7 @@
     .search-result:hover, .search-result:focus { background: var(--surface-2); outline: none; }
     .search-result-name { display: block; font-weight: 700; font-size: .88rem; }
     .search-result-smiles { display: block; margin-top: 2px; color: color-mix(in srgb, var(--text) 72%, var(--bg)); font: .78rem/1.35 ui-monospace, Consolas, monospace; overflow-wrap: anywhere; }
+    .search-label { padding: 6px 10px 4px; color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
     .search-empty { padding: 9px 10px; color: var(--muted); font-size: .82rem; }
     .examples { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; font-size: .9rem; }
     .chip { padding: 4px 11px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text); font-size: .85rem; }
@@ -641,6 +642,15 @@
       let searchMatches = [];
       let activeSearchIndex = -1;
       const selectedMoleculeNames = new Map();
+      const suggestedMolecules = [
+        { name: "Water", smiles: "O" },
+        { name: "Methane", smiles: "C" },
+        { name: "Ethanol", smiles: "CCO" },
+        { name: "Benzene", smiles: "c1ccccc1" },
+        { name: "Aspirin", smiles: "CC(=O)Oc1ccccc1C(=O)O" },
+        { name: "Caffeine", smiles: "CN1C=NC2=C1C(=O)N(C(=O)N2C)C" },
+        { name: "Glucose", smiles: "OC[C@H]1OC(O)[C@H](O)[C@@H](O)[C@@H]1O" }
+      ];
 
       const moleculeSearch = document.querySelector("#molecule-search");
       const moleculeSearchResults = document.querySelector("#molecule-search-results");
@@ -688,10 +698,16 @@
         input.focus();
       }
 
-      function renderSearchResults(matches) {
+      function renderSearchResults(matches, label = "") {
         moleculeSearchResults.replaceChildren();
         searchMatches = matches;
         activeSearchIndex = -1;
+        if (label) {
+          const heading = document.createElement("li");
+          heading.className = "search-label";
+          heading.textContent = label;
+          moleculeSearchResults.append(heading);
+        }
         if (!matches.length) {
           const empty = document.createElement("li");
           empty.className = "search-empty";
@@ -719,6 +735,10 @@
         }
         moleculeSearchResults.hidden = false;
       }
+
+      moleculeSearch.addEventListener("focus", () => {
+        if (!moleculeSearch.value.trim()) renderSearchResults(suggestedMolecules, "Suggested molecules");
+      });
 
       moleculeSearch.addEventListener("input", () => {
         const query = moleculeSearch.value.trim();
