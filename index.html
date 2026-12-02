@@ -515,6 +515,41 @@
       .intro { margin-top: 16px; padding: 30px 20px 28px; }
       .intro::before { margin-bottom: 12px; }
     }
+    [data-theme="dark"] {
+      --bg: #142338;
+      --surface: rgba(27, 49, 74, .9);
+      --surface-2: rgba(31, 57, 84, .94);
+      --text: #f3f7fc;
+      --muted: #b6c7d9;
+      --border: rgba(157, 196, 232, .28);
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 18% 8%, rgba(92, 183, 231, .2), transparent 32%),
+        radial-gradient(circle at 82% 24%, rgba(158, 132, 224, .14), transparent 28%),
+        linear-gradient(135deg, #14263c 0%, #192f49 55%, #15253a 100%) !important;
+    }
+    [data-theme="dark"] .site-header {
+      background: rgba(19, 37, 58, .9);
+      border-bottom-color: rgba(157, 196, 232, .24);
+    }
+    [data-theme="dark"] .intro,
+    [data-theme="dark"] .panel {
+      background: rgba(29, 54, 80, .88);
+      border-color: rgba(157, 196, 232, .34);
+      box-shadow: 0 14px 32px rgba(4, 12, 20, .2);
+    }
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] select,
+    [data-theme="dark"] .molecule-search,
+    [data-theme="dark"] .icon-btn,
+    [data-theme="dark"] .chip,
+    [data-theme="dark"] .btn-ghost {
+      background: #19334e;
+      border-color: rgba(157, 196, 232, .3);
+    }
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] .molecule-search { background: #19334e; }
   </style>
 </head>
 <body>
