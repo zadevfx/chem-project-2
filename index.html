@@ -610,6 +610,66 @@
       background: #1e293b !important;
       border-color: rgba(103, 212, 232, .28);
     }
+    /* Molecular Night reference palette: teal glass, cyan type, lime actions. */
+    [data-theme="dark"] {
+      --bg: #08161d;
+      --surface: #0d2730;
+      --surface-2: #122d37;
+      --text: #edf9f7;
+      --muted: #a8c2c3;
+      --border: rgba(112, 221, 215, .3);
+      --accent: #b7f36b;
+      --accent-text: #0b1a18;
+      --accent-soft: rgba(183, 243, 107, .16);
+      --focus: #73e5df;
+      --viewer-bg: #091a22;
+    }
+    [data-theme="dark"] body {
+      background:
+        radial-gradient(circle at 16% 10%, rgba(53, 191, 193, .18), transparent 29%),
+        radial-gradient(circle at 86% 20%, rgba(183, 243, 107, .1), transparent 24%),
+        linear-gradient(145deg, #08161d 0%, #0d2530 54%, #091a22 100%) !important;
+    }
+    [data-theme="dark"] body::before {
+      background:
+        radial-gradient(ellipse at 18% 18%, rgba(65, 217, 212, .17), transparent 28%),
+        radial-gradient(ellipse at 82% 10%, rgba(183, 243, 107, .13), transparent 27%),
+        radial-gradient(ellipse at 72% 74%, rgba(20, 184, 166, .13), transparent 30%),
+        linear-gradient(145deg, #07151c 0%, #0b222b 46%, #091a22 100%);
+    }
+    [data-theme="dark"] .brand-mark,
+    [data-theme="dark"] .brand em,
+    [data-theme="dark"] .intro::before {
+      color: #73e5df;
+    }
+    [data-theme="dark"] h1 {
+      color: #9ae9e4;
+    }
+    [data-theme="dark"] .intro,
+    [data-theme="dark"] .panel {
+      border-color: rgba(112, 221, 215, .32);
+    }
+    [data-theme="dark"] .intro::after {
+      border-color: rgba(183, 243, 107, .32);
+      box-shadow: 0 0 0 38px rgba(183, 243, 107, .06), 0 0 0 76px rgba(112, 221, 215, .04);
+    }
+    [data-theme="dark"] textarea,
+    [data-theme="dark"] .molecule-search,
+    [data-theme="dark"] .search-results {
+      background: #12303a !important;
+      border-color: rgba(112, 221, 215, .32);
+    }
+    [data-theme="dark"] .btn-primary {
+      background: #b7f36b;
+      color: #0b1a18;
+      box-shadow: 0 6px 16px rgba(183, 243, 107, .18);
+    }
+    [data-theme="dark"] .chip-alt,
+    [data-theme="dark"] .card-index {
+      background: rgba(183, 243, 107, .16);
+      border-color: rgba(183, 243, 107, .32);
+      color: #b7f36b;
+    }
   </style>
 </head>
 <body>
