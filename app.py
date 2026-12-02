@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import os
 import json
+import hashlib
 import urllib.parse
 import urllib.request
 import re
+from collections import OrderedDict
 from pathlib import Path
 
 from flask_cors import CORS
@@ -74,6 +76,26 @@ KNOWN_NAMES = {
 }
 name_cache: dict[str, str] = {}
 search_cache: dict[str, list[dict[str, str]]] = {}
+MAX_RECENT_SEARCHES = 8
+MAX_VISITORS = 1000
+recent_searches: OrderedDict[str, list[dict[str, str]]] = OrderedDict()
+
+
+def visitor_key() -> str:
+    forwarded_for = request.headers.get("X-Forwarded-For", "")
+    visitor_ip = forwarded_for.split(",", 1)[0].strip() or request.remote_addr or "unknown"
+    secret = os.environ.get("VISITOR_HASH_SECRET", "local-development-secret")
+    return hashlib.sha256(f"{secret}:{visitor_ip}".encode("utf-8")).hexdigest()
+
+
+def remember_search(name: str, smiles: str) -> None:
+    key = visitor_key()
+    history = recent_searches.pop(key, [])
+    history = [item for item in history if item["smiles"] != smiles]
+    history.insert(0, {"name": name, "smiles": smiles})
+    recent_searches[key] = history[:MAX_RECENT_SEARCHES]
+    while len(recent_searches) > MAX_VISITORS:
+        recent_searches.popitem(last=False)
 
 
 def molecule_name(smiles: str, canonical: str, supplied_name: str | None = None) -> str:
@@ -188,6 +210,12 @@ def molecule_search():
     return jsonify(results=results)
 
 
+@app.get("/api/recent-searches")
+def recent_searches_for_visitor():
+    history = recent_searches.get(visitor_key(), [])
+    return jsonify(results=history)
+
+
 @app.post("/api/analyze")
 def analyze():
     data = request.get_json(silent=True)
@@ -207,7 +235,9 @@ def analyze():
         if not isinstance(supplied_name, str):
             supplied_name = None
         try:
-            results.append(analyze_smiles(smiles, supplied_name))
+            result = analyze_smiles(smiles, supplied_name)
+            results.append(result)
+            remember_search(str(result["name"]), str(result["smiles"]))
         except (ValueError, RuntimeError) as error:
             errors.append({"smiles": smiles, "message": str(error)})
 

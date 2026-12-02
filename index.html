@@ -736,9 +736,22 @@
         moleculeSearchResults.hidden = false;
       }
 
-      moleculeSearch.addEventListener("focus", () => {
-        if (!moleculeSearch.value.trim()) renderSearchResults(suggestedMolecules, "Suggested molecules");
-      });
+      async function showSearchMenu() {
+        if (moleculeSearch.value.trim()) return;
+        try {
+          const response = await fetch(`${apiBase}/api/recent-searches`);
+          const data = response.ok ? await response.json() : {};
+          const recent = Array.isArray(data.results) ? data.results : [];
+          renderSearchResults(
+            recent.length ? recent : suggestedMolecules,
+            recent.length ? "Recent searches" : "Suggested molecules"
+          );
+        } catch (error) {
+          renderSearchResults(suggestedMolecules, "Suggested molecules");
+        }
+      }
+
+      moleculeSearch.addEventListener("focus", showSearchMenu);
 
       moleculeSearch.addEventListener("input", () => {
         const query = moleculeSearch.value.trim();

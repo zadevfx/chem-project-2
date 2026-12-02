@@ -65,6 +65,12 @@ The `rdkit` dependency is installed from `requirements.txt` during the Vercel
 build. After deployment, check:
 `https://YOUR-VERCEL-DOMAIN.vercel.app/api/health`
 
+Recent searches are kept in bounded memory using a one-way hash of the visitor
+IP; raw IP addresses are not stored or returned. Set VISITOR_HASH_SECRET in
+Vercel and Render to a long random value. Because serverless memory can reset
+and different instances may not share memory, this is a lightweight history
+feature rather than durable analytics storage.
+
 ## Local development
 
 Install dependencies with `pip install -r requirements.txt`, then run
