@@ -808,6 +808,17 @@
     [data-theme="dark"] .intro {
       background: rgba(13, 43, 59, .68) !important;
     }
+    /* Keep the intro as the single framed tile; let all other content sit directly on the canvas. */
+    [data-theme="dark"] .panel,
+    [data-theme="dark"] .card,
+    [data-theme="dark"] .property-definition,
+    [data-theme="dark"] .table-scroll {
+      background: transparent !important;
+      border-color: transparent !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
   </style>
 </head>
 <body>
