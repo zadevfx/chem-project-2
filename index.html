@@ -799,6 +799,12 @@
       backdrop-filter: blur(9px) saturate(110%) !important;
       -webkit-backdrop-filter: blur(9px) saturate(110%) !important;
     }
+    [data-theme="dark"] .molecule-watermark {
+      opacity: .14;
+      mix-blend-mode: screen;
+      filter: sepia(.38) saturate(1.35) hue-rotate(142deg) brightness(.9)
+        drop-shadow(0 0 16px rgba(217, 139, 84, .18));
+    }
   </style>
 </head>
 <body>
