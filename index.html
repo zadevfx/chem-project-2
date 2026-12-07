@@ -815,6 +815,101 @@
     [data-theme="dark"] .rotation-switch input:checked + .rotation-switch-track::after {
       background: #d98b54;
     }
+    /* Copper & Cobalt light mode: pale lab canvas with clean matte surfaces. */
+    [data-theme="light"] {
+      --bg: #f2f7f9;
+      --surface: #ffffff;
+      --surface-2: #e7f0f4;
+      --text: #19313e;
+      --muted: #5f7480;
+      --border: #b8d0da;
+      --accent: #2f82b5;
+      --accent-text: #ffffff;
+      --accent-soft: rgba(47, 130, 181, .14);
+      --focus: #c66d3e;
+      --stripe: #eef5f7;
+      --viewer-bg: #e5eef2;
+    }
+    [data-theme="light"] body {
+      background: #f2f7f9 !important;
+      color: #19313e;
+    }
+    [data-theme="light"] body::before,
+    [data-theme="light"] body::after {
+      opacity: 0 !important;
+    }
+    [data-theme="light"] .site-header,
+    [data-theme="light"] .site-footer {
+      background: #f2f7f9 !important;
+      border-color: #b8d0da;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    [data-theme="light"] .intro,
+    [data-theme="light"] .panel {
+      background: rgba(255, 255, 255, .72) !important;
+      border-color: rgba(47, 130, 181, .34);
+      box-shadow: 0 10px 24px rgba(36, 76, 91, .08);
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+    [data-theme="light"] .intro {
+      border-left-color: #c66d3e;
+    }
+    [data-theme="light"] h1,
+    [data-theme="light"] .brand em {
+      color: #19313e;
+      text-shadow: none;
+    }
+    [data-theme="light"] .intro::before,
+    [data-theme="light"] .property-definition dt {
+      color: #c66d3e;
+    }
+    [data-theme="light"] textarea,
+    [data-theme="light"] .molecule-search,
+    [data-theme="light"] select,
+    [data-theme="light"] .icon-btn,
+    [data-theme="light"] .chip,
+    [data-theme="light"] .btn-ghost {
+      background: #ffffff !important;
+      border-color: #b8d0da;
+      color: #19313e;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+    }
+    [data-theme="light"] .chip {
+      background: #c66d3e !important;
+      border-color: #c66d3e !important;
+      color: #ffffff !important;
+    }
+    [data-theme="light"] .chip-alt {
+      background: #ffffff !important;
+      border-color: #2f82b5 !important;
+      color: #2f82b5 !important;
+    }
+    [data-theme="light"] #analyze-btn {
+      background: #2f82b5 !important;
+      border-color: #2f82b5 !important;
+      color: #ffffff !important;
+    }
+    [data-theme="light"] #clear-btn,
+    [data-theme="light"] #csv-btn {
+      background: #c66d3e !important;
+      border-color: #c66d3e !important;
+      color: #ffffff !important;
+    }
+    [data-theme="light"] .molecule-watermark {
+      opacity: .075;
+      mix-blend-mode: multiply;
+      filter: sepia(.18) saturate(1.2) brightness(1.08);
+    }
+    [data-theme="light"] .rotation-switch input:checked + .rotation-switch-track {
+      background: rgba(198, 109, 62, .16);
+      border-color: #c66d3e;
+    }
+    [data-theme="light"] .rotation-switch input:checked + .rotation-switch-track::after {
+      background: #c66d3e;
+    }
   </style>
 </head>
 <body>
