@@ -7,12 +7,7 @@
   <title>Molecule Explorer</title>
   <script>
     (() => {
-      let theme;
-      try { theme = localStorage.getItem("theme"); } catch (error) {}
-      if (theme !== "dark" && theme !== "light") {
-        theme = "dark";
-      }
-      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.setAttribute("data-theme", "dark");
     })();
   </script>
   <style>
@@ -916,15 +911,6 @@
         </svg>
         <span>Molecule <em>Explorer</em></span>
       </a>
-      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M20.4 15.2A8.5 8.5 0 0 1 8.8 3.6 8.5 8.5 0 1 0 20.4 15.2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/>
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-        </svg>
-      </button>
     </div>
   </header>
 
@@ -1113,18 +1099,11 @@
       const cssVar = (name) => getComputedStyle(root).getPropertyValue(name).trim();
 
       function setTheme(value, persist) {
-        root.dataset.theme = value;
-        if (persist) {
-          try { localStorage.setItem("theme", value); } catch (error) {}
-        }
-        const next = value === "dark" ? "light" : "dark";
-        themeButton.setAttribute("aria-label", `Switch to ${next} mode`);
-        themeButton.setAttribute("title", `Switch to ${next} mode`);
+        root.dataset.theme = "dark";
         viewers.forEach((viewer) => restyleViewer(viewer));
       }
 
-      themeButton.addEventListener("click", () => setTheme(theme() === "dark" ? "light" : "dark", true));
-      setTheme(theme(), false);
+      setTheme("dark", false);
 
       const exampleButtons = document.querySelectorAll("[data-example]");
       exampleButtons.forEach((button) => button.addEventListener("click", () => {
