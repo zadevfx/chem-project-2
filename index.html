@@ -1414,10 +1414,15 @@
       }
 
       function styleSpec() {
-        const colorscheme = "Jmol";
-        if (styleSelect.value === "sphere") return { sphere: { scale: 0.95, colorscheme } };
-        if (styleSelect.value === "ballstick") return { stick: { radius: 0.13, colorscheme }, sphere: { scale: 0.27, colorscheme } };
-        return { stick: { radius: 0.17, colorscheme } };
+        const modelColor = theme() === "dark" ? "#dff7ff" : "#111111";
+        if (styleSelect.value === "sphere") return { sphere: { scale: 0.95, color: modelColor } };
+        if (styleSelect.value === "ballstick") {
+          return {
+            stick: { radius: 0.13, color: modelColor },
+            sphere: { scale: 0.27, color: modelColor }
+          };
+        }
+        return { stick: { radius: 0.17, color: modelColor } };
       }
 
       function restyleViewer(viewer) {
