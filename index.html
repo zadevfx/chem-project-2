@@ -846,9 +846,10 @@
       -webkit-backdrop-filter: blur(10px) !important;
     }
     [data-theme="light"] .molecule-watermark {
-      opacity: .07;
+      opacity: .16;
       mix-blend-mode: multiply;
-      filter: grayscale(.35) sepia(.12) saturate(1.2);
+      filter: brightness(.58) contrast(1.12) saturate(1.35) sepia(.15)
+        drop-shadow(0 0 12px rgba(76, 166, 216, .18));
     }
     [data-theme="light"] .molecule-search,
     [data-theme="light"] textarea,
