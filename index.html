@@ -846,10 +846,17 @@
       -webkit-backdrop-filter: blur(10px) !important;
     }
     [data-theme="light"] .molecule-watermark {
-      opacity: .16;
+      opacity: .18;
       mix-blend-mode: multiply;
-      filter: brightness(.58) contrast(1.12) saturate(1.35) sepia(.15)
-        drop-shadow(0 0 12px rgba(76, 166, 216, .18));
+      filter: brightness(.48) contrast(1.2) saturate(1.8) hue-rotate(155deg)
+        drop-shadow(0 0 14px rgba(76, 166, 216, .22));
+    }
+    [data-theme="light"] body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(76, 166, 216, .18), transparent 28%),
+        radial-gradient(circle at 74% 76%, rgba(76, 166, 216, .1), transparent 30%),
+        radial-gradient(circle at 88% 18%, rgba(217, 139, 84, .08), transparent 24%),
+        #f4f8fa !important;
     }
     [data-theme="light"] .molecule-search,
     [data-theme="light"] textarea,
