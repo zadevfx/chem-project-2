@@ -71,6 +71,10 @@ Vercel and Render to a long random value. Because serverless memory can reset
 and different instances may not share memory, this is a lightweight history
 feature rather than durable analytics storage.
 
+Molecule-name search uses the local common-molecule list first and falls back
+to PubChem for broader live lookups. Returned names and SMILES are cached with
+a bounded in-memory cache.
+
 ## Local development
 
 Install dependencies with `pip install -r requirements.txt`, then run

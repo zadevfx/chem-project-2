@@ -74,11 +74,19 @@ KNOWN_NAMES = {
     "CC(=O)Nc1ccc(O)cc1": "Acetaminophen",
     "CN1CCCC1c1cccnc1": "Nicotine",
 }
-name_cache: dict[str, str] = {}
-search_cache: dict[str, list[dict[str, str]]] = {}
+MAX_LOOKUP_CACHE = 500
+name_cache: OrderedDict[str, str] = OrderedDict()
+search_cache: OrderedDict[str, list[dict[str, str]]] = OrderedDict()
 MAX_RECENT_SEARCHES = 8
 MAX_VISITORS = 1000
 recent_searches: OrderedDict[str, list[dict[str, str]]] = OrderedDict()
+
+
+def cache_put(cache: OrderedDict, key: str, value: object) -> None:
+    cache.pop(key, None)
+    cache[key] = value
+    while len(cache) > MAX_LOOKUP_CACHE:
+        cache.popitem(last=False)
 
 
 def visitor_key() -> str:
@@ -100,11 +108,12 @@ def remember_search(name: str, smiles: str) -> None:
 
 def molecule_name(smiles: str, canonical: str, supplied_name: str | None = None) -> str:
     if supplied_name and supplied_name.strip():
-        name_cache[canonical] = supplied_name.strip()
+        cache_put(name_cache, canonical, supplied_name.strip())
         return supplied_name.strip()
     if canonical in KNOWN_NAMES:
         return KNOWN_NAMES[canonical]
     if canonical in name_cache:
+        name_cache.move_to_end(canonical)
         return name_cache[canonical]
 
     candidates = (smiles, canonical)
@@ -122,7 +131,7 @@ def molecule_name(smiles: str, canonical: str, supplied_name: str | None = None)
                 title = properties[0].get("Title") or properties[0].get("IUPACName")
                 if title:
                     name = str(title).strip()
-                    name_cache[canonical] = name
+                    cache_put(name_cache, canonical, name)
                     return name
         except Exception:
             continue
@@ -165,7 +174,9 @@ def molecule_search():
     if len(query) < 2:
         return jsonify(results=[])
     if query in search_cache:
-        return jsonify(results=search_cache[query])
+        results = search_cache.pop(query)
+        search_cache[query] = results
+        return jsonify(results=results)
 
     known_search_names = {
         "ethanol": "CCO",
@@ -206,7 +217,7 @@ def molecule_search():
         except Exception:
             pass
 
-    search_cache[query] = results
+    cache_put(search_cache, query, results)
     return jsonify(results=results)
 
 
